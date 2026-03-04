@@ -14,6 +14,8 @@ import {
 	Descriptions,
 	Divider,
 	message as antdMessage,
+	Popconfirm,
+	Tooltip,
 } from 'antd';
 import {
 	PlusOutlined,
@@ -22,6 +24,7 @@ import {
 	MinusCircleOutlined,
 	CheckCircleOutlined,
 	WarningOutlined,
+	DeleteOutlined,
 } from '@ant-design/icons';
 import {
 	DeThi,
@@ -76,7 +79,6 @@ const TabDeThi: React.FC<TabDeThiProps> = ({
 			let cauTrucId: string | undefined = undefined;
 
 			if (cheDo === 'tu-template') {
-				// Lấy yêu cầu từ template
 				const cauTruc = cauTrucDeThi.find((ct) => ct.id === values.cauTrucDeThiId);
 				if (!cauTruc) {
 					antdMessage.error('Không tìm thấy cấu trúc đề thi!');
@@ -85,7 +87,6 @@ const TabDeThi: React.FC<TabDeThiProps> = ({
 				cacYeuCau = cauTruc.cacYeuCau;
 				cauTrucId = cauTruc.id;
 			} else {
-				// Lấy yêu cầu từ form
 				cacYeuCau = values.cacYeuCau || [];
 			}
 
@@ -95,7 +96,6 @@ const TabDeThi: React.FC<TabDeThiProps> = ({
 				setModalTaoVisible(false);
 				form.resetFields();
 			} else {
-				// Hiển thị lỗi
 				Modal.error({
 					title: 'Không thể tạo đề thi',
 					content: (
@@ -117,6 +117,11 @@ const TabDeThi: React.FC<TabDeThiProps> = ({
 	const handleXemChiTiet = (deThi: DeThi) => {
 		setDeThiDangXem(deThi);
 		setModalXemVisible(true);
+	};
+
+	const handleXoaDeThi = (id: string, tenDeThi: string) => {
+		xoaDeThi(id);
+		antdMessage.success(`Đã xóa đề thi "${tenDeThi}" thành công!`);
 	};
 
 	const layTenMonHoc = (monHocId: string) => {
@@ -178,6 +183,31 @@ const TabDeThi: React.FC<TabDeThiProps> = ({
 									>
 										Xem chi tiết
 									</Button>,
+									<Popconfirm
+										key="delete"
+										title="Xóa đề thi"
+										description={
+											<span>
+												Bạn có chắc muốn xóa đề thi <strong>"{dt.tenDeThi}"</strong>?<br />
+												Hành động này không thể hoàn tác.
+											</span>
+										}
+										onConfirm={() => handleXoaDeThi(dt.id, dt.tenDeThi)}
+										okText="Xóa"
+										cancelText="Hủy"
+										okButtonProps={{ danger: true }}
+										icon={<WarningOutlined style={{ color: '#ff4d4f' }} />}
+									>
+										<Tooltip title="Xóa đề thi">
+											<Button
+												type="link"
+												danger
+												icon={<DeleteOutlined />}
+											>
+												Xóa
+											</Button>
+										</Tooltip>
+									</Popconfirm>,
 								]}
 							>
 								<Space direction="vertical" style={{ width: '100%' }}>
@@ -367,6 +397,30 @@ const TabDeThi: React.FC<TabDeThiProps> = ({
 				visible={modalXemVisible}
 				onCancel={() => setModalXemVisible(false)}
 				footer={[
+					<Popconfirm
+						key="delete"
+						title="Xóa đề thi"
+						description={
+							<span>
+								Bạn có chắc muốn xóa đề thi <strong>"{deThiDangXem?.tenDeThi}"</strong>?<br />
+								Hành động này không thể hoàn tác.
+							</span>
+						}
+						onConfirm={() => {
+							if (deThiDangXem) {
+								handleXoaDeThi(deThiDangXem.id, deThiDangXem.tenDeThi);
+								setModalXemVisible(false);
+							}
+						}}
+						okText="Xóa"
+						cancelText="Hủy"
+						okButtonProps={{ danger: true }}
+						icon={<WarningOutlined style={{ color: '#ff4d4f' }} />}
+					>
+						<Button danger icon={<DeleteOutlined />}>
+							Xóa đề thi
+						</Button>
+					</Popconfirm>,
 					<Button key="close" onClick={() => setModalXemVisible(false)}>
 						Đóng
 					</Button>,
