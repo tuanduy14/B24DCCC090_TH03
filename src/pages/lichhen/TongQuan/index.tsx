@@ -10,7 +10,6 @@ import {
 } from '@ant-design/icons';
 import moment from 'moment';
 import type { ConnectProps } from 'umi';
-import type { Employee, Service, Appointment, Review } from '@/models/lichhen/typings';
 import type { EmployeeModelState, ServiceModelState, AppointmentModelState, ReviewModelState } from '@/models/lichhen/typings';
 import {
   APPOINTMENT_STATUS_LABEL,
