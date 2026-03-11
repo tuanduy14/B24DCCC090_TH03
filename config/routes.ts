@@ -16,51 +16,6 @@
 		],
 	},
 
-	///////////////////////////////////
-	// DEFAULT MENU
-	{
-		path: '/dashboard',
-		name: 'Dashboard',
-		component: './TrangChu',
-		icon: 'HomeOutlined',
-	},
-	{
-		path: '/gioi-thieu',
-		name: 'About',
-		component: './TienIch/GioiThieu',
-		hideInMenu: true,
-	},
-	{
-		path: '/random-user',
-		name: 'RandomUser',
-		component: './RandomUser',
-		icon: 'ArrowsAltOutlined',
-	},
-	{
-	path: '/doan-so',
-	name: 'DoanSo',
-	component: './DoanSo',
-	icon: 'TrophyOutlined',
-},
-{
-	path: '/todo-list',
-	name: 'TodoList',
-	component: './ToDoList',
-	icon: 'CheckSquareOutlined',
-},
-{
-	path: '/oan-tu-ti',
-	name: 'OanTuTi',
-	component: './OanTuTi',
-	icon: 'TrophyOutlined',
-},
-{
-	path: '/quan-ly-de-thi',
-	name: 'QuanLyDeThi',
-	component: './QuanLyDeThi',
-	icon: 'FileTextOutlined',
-},
-
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
@@ -75,42 +30,91 @@
 	// 	],
 	// },
 
+	// QUAN LY LICH HEN
 	{
-		path: '/notification',
+		name: 'Lịch hẹn',
+		path: '/lich-hen',
+		icon: 'CalendarOutlined',
 		routes: [
 			{
-				path: './subscribe',
-				exact: true,
-				component: './ThongBao/Subscribe',
+				path: '/lich-hen',
+				redirect: '/lich-hen/tong-quan',
 			},
 			{
-				path: './check',
-				exact: true,
-				component: './ThongBao/Check',
+				name: 'Tổng quan',
+				path: '/lich-hen/tong-quan',
+				icon: 'DashboardOutlined',
+				component: './lichhen/TongQuan',
 			},
 			{
-				path: './',
-				exact: true,
-				component: './ThongBao/NotifOneSignal',
+				name: 'Lịch hẹn',
+				path: '/lich-hen/danh-sach',
+				icon: 'ScheduleOutlined',
+				component: './lichhen/DanhSachLichHen',
+			},
+			{
+				name: 'Nhân viên',
+				path: '/lich-hen/nhan-vien',
+				icon: 'TeamOutlined',
+				component: './lichhen/NhanVien',
+			},
+			{
+				name: 'Dịch vụ',
+				path: '/lich-hen/dich-vu',
+				icon: 'AppstoreOutlined',
+				component: './lichhen/DichVu',
+			},
+			{
+				name: 'Đánh giá',
+				path: '/lich-hen/danh-gia',
+				icon: 'StarOutlined',
+				component: './lichhen/DanhGia',
+			},
+			{
+				name: 'Thống kê',
+				path: '/lich-hen/thong-ke',
+				icon: 'BarChartOutlined',
+				component: './lichhen/ThongKe',
 			},
 		],
-		layout: false,
-		hideInMenu: true,
 	},
-	{
-		path: '/',
-	},
-	{
-		path: '/403',
-		component: './exception/403/403Page',
-		layout: false,
-	},
-	{
-		path: '/hold-on',
-		component: './exception/DangCapNhat',
-		layout: false,
-	},
-	{
-		component: './exception/404',
-	},
+
+// 	{
+// 		path: '/notification',
+// 		routes: [
+// 			{
+// 				path: './subscribe',
+// 				exact: true,
+// 				component: './ThongBao/Subscribe',
+// 			},
+// 			{
+// 				path: './check',
+// 				exact: true,
+// 				component: './ThongBao/Check',
+// 			},
+// 			{
+// 				path: './',
+// 				exact: true,
+// 				component: './ThongBao/NotifOneSignal',
+// 			},
+// 		],
+// 		layout: false,
+// 		hideInMenu: true,
+// 	},
+// 	{
+// 		path: '/',
+// 	},
+// 	{
+// 		path: '/403',
+// 		component: './exception/403/403Page',
+// 		layout: false,
+// 	},
+// 	{
+// 		path: '/hold-on',
+// 		component: './exception/DangCapNhat',
+// 		layout: false,
+// 	},
+// 	{
+// 		component: './exception/404',
+// 	},
 ];

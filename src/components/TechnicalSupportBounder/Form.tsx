@@ -1,4 +1,4 @@
-import { ELoaiPhanHoi } from '@/services/TienIch/PhanHoi/constant';
+// import { ELoaiPhanHoi } from '@/services/TienIch/PhanHoi/constant';
 import { buildUpLoadFile } from '@/services/uploadFile';
 import rules from '@/utils/rules';
 import { Button, Card, Form, Input } from 'antd';
